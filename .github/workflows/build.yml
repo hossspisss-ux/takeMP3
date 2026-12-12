@@ -28,12 +28,7 @@ jobs:
       - name: Build executable
         shell: pwsh
         run: |
-          $icon = ""
-          if (Test-Path "assets/icon.ico") { $icon = "--icon assets/icon.ico" }
-          python -m PyInstaller --noconfirm --clean --onefile --windowed `
-            --name takeMP3 $icon `
-            --add-data "assets;assets" `
-            --collect-all customtkinter app.py
+          python -m PyInstaller --noconfirm --clean takeMP3.spec
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

@@ -10,6 +10,7 @@ build/
 dist/
 *.spec
 *.spec.bak
+!takeMP3.spec
 
 # App data
 bin/
