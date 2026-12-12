@@ -1,5 +1,7 @@
 ﻿# takeMP3
 
+**by virtual hospice**
+
 A small Windows desktop app that downloads audio from **YouTube** and **SoundCloud** as **MP3** with cover art and ID3 tags.
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -85,6 +87,8 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 # takeMP3 (по-русски)
+
+**by virtual hospice**
 
 Небольшое приложение для Windows: скачивает аудио с **YouTube** и **SoundCloud**
 в **MP3** с обложкой и ID3-тегами.

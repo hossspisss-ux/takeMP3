@@ -252,7 +252,7 @@ class SettingsDialog(ctk.CTkToplevel):
         footer = ctk.CTkFrame(self, fg_color="transparent")
         footer.grid(row=10, column=0, sticky="ew", padx=30, pady=16)
         footer.grid_columnconfigure(0, weight=1)
-        ctk.CTkLabel(footer, text=f"takeMP3 v{core.APP_VERSION}", text_color=MUTED,
+        ctk.CTkLabel(footer, text=f"takeMP3 v{core.APP_VERSION} — by virtual hospice", text_color=MUTED,
                      font=f(9)).grid(row=0, column=0, sticky="w")
         self.done_btn = flat_button(footer, "", self._save_close, primary=True,
                                     width=122, height=40, size=9, radius=12)
@@ -391,10 +391,14 @@ class App(ctk.CTk):
         # ---------------- brand ----------------
         brand = ctk.CTkFrame(center, fg_color="transparent")
         brand.grid(row=0, column=0, pady=(0, 30))
-        ctk.CTkLabel(brand, text="take", font=f(46, FONT_LIGHT),
+        logo = ctk.CTkFrame(brand, fg_color="transparent")
+        logo.pack()
+        ctk.CTkLabel(logo, text="take", font=f(46, FONT_LIGHT),
                      text_color=TEXT).pack(side="left")
-        ctk.CTkLabel(brand, text="MP3", font=f(46, FONT_SEMI),
+        ctk.CTkLabel(logo, text="MP3", font=f(46, FONT_SEMI),
                      text_color=TEXT).pack(side="left")
+        ctk.CTkLabel(brand, text="by virtual hospice", font=f(10, FONT_MED),
+                     text_color=MUTED).pack(pady=(4, 0))
 
         # ---------------- card ----------------
         card = ctk.CTkFrame(center, corner_radius=28, fg_color=PANEL)

@@ -13,8 +13,8 @@ from typing import Callable, Iterable
 
 
 APP_NAME = "takeMP3"
-APP_TITLE = "takeMP3"
-APP_VERSION = "1.0.0"
+APP_TITLE = "takeMP3 — by virtual hospice"
+APP_VERSION = "1.0.1"
 
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
