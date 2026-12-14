@@ -30,15 +30,27 @@ jobs:
         run: |
           python -m PyInstaller --noconfirm --clean takeMP3.spec
 
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $iscc = Get-ChildItem 'C:\Program Files (x86)\Inno Setup*','C:\Program Files\Inno Setup*' -Recurse -Filter ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found' }
+          & $iscc.FullName installer\installer.iss
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: takeMP3
-          path: dist/takeMP3.exe
+          path: |
+            dist/takeMP3.exe
+            dist/takeMP3-Setup-*.exe
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/takeMP3.exe
+          files: |
+            dist/takeMP3.exe
+            dist/takeMP3-Setup-*.exe
           generate_release_notes: true
